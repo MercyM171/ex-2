@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Registration</title>
+    <style>
+    
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        input[type="url"],                                                                                    
+        input[type="password"],
+        textarea,
+        select {
+            width: calc(100% - 22px); 
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 8px;
+        }
+        fieldset {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        legend {
+            font-weight: bold;
+            color: #333;
+            padding: 0 10px;
+        }
+        .buttons { margin-top: 20px; }
+        .buttons input[type="submit"],
+        .buttons input[type="reset"] {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        .buttons input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+        }
+        .buttons input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .buttons input[type="reset"] {
+            background-color: #6c757d;
+            color: white;
+        }
+        .buttons input[type="reset"]:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Workshop Registration Form</h1>
+
+    
+    <form action="/serverlogic" method="post">
+        
+        <fieldset>
+            <legend>Personal Details</legend>
+
+            <div class="form-group">
+                <label for="pName">Full Name:</label>
+                <input type="text" id="pName" name="fullName" placeholder="Enter your full name" required autofocus maxlength="100">
+            </div>
+
+            <div class="form-group">
+                <label for="pEmail">Email Address:</label>
+                <input type="email" id="pEmail" name="emailAddress" placeholder="e.g., your.name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pPassword">Create Password:</label>
+                <input type="password" id="pPassword" name="password" minlength="8" placeholder="Minimum 8 characters" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pPhone">Phone Number:</label>
+                <input type="tel" id="pPhone" name="phoneNumber" placeholder="e.g., 9876543210" pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pDob">Date of Birth:</label>
+                <input type="date" id="pDob" name="dateOfBirth" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pAge">Age:</label>
+                <input type="number" id="pAge" name="age" min="18" max="100" placeholder="Must be 18+" required>
+            </div>
+
+        </fieldset>
+
+        
+        <fieldset>
+            <legend>Workshop Preferences</legend>
+
+            <div class="form-group">
+                <label>Preferred Session Type:</label>
+                <div>
+                    <input type="radio" id="sessionOnline" name="sessionType" value="online" required>
+                    <label for="sessionOnline">Online</label>
+                </div>
+                <div>
+                    <input type="radio" id="sessionInPerson" name="sessionType" value="in-person">
+                    <label for="sessionInPerson">In-Person</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Interests (select all that apply):</label>
+                <div>
+                    <input type="checkbox" id="interestWeb" name="interest_web" value="web_dev">
+                    <label for="interestWeb">Web Development</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="interestData" name="interest_data" value="data_science">
+                    <label for="interestData">Data Science</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="interestMobile" name="interest_mobile" value="mobile_dev">
+                    <label for="interestMobile">Mobile App Development</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="interestDesign" name="interest_design" value="ui_ux_design">
+                    <label for="interestDesign">UI/UX Design</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="profileUrl">LinkedIn Profile URL:</label>
+                <input type="url" id="profileUrl" name="linkedinUrl" placeholder="e.g., https://linkedin.com/in/yourname" required>
+            </div>
+
+            <div class="form-group">
+                <label for="skillSearch">Search for workshop skills:</label>
+                <input type="search" id="skillSearch" name="skillSearch" placeholder="e.g., JavaScript, Python" required>
+            </div>
+
+            <div class="form-group">
+                <label for="uploadCv">Upload CV/Resume (PDF/DOCX):</label>
+                <input type="file" id="uploadCv" name="cvFile" accept=".pdf,.doc,.docx" required>
+            </div>
+
+            <div class="form-group">
+                <label for="comments">Why are you interested in this workshop?</label>
+                <textarea id="comments" name="comments" rows="4" placeholder="Briefly describe your motivation..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="workshopTopic">Select Primary Workshop Topic:</label>
+                <select id="workshopTopic" name="primaryTopic" required>
+                    <option value="">-- Choose a Topic --</option>
+                    <option value="frontend">Frontend Frameworks</option>
+                    <option value="backend">Backend Development with Node.js</option>
+                    <option value="database">Database Management</option>
+                    <option value="cloud">Cloud Computing Fundamentals</option>
+                    <option value="ai">Introduction to AI/ML</option>
+                </select>
+            </div>
+
+        
+            <div class="form-group">
+                <label for="loadProgress">Loading resources:</label>
+                <progress id="loadProgress" value="70" max="100"></progress>
+            </div>
+
+        </fieldset>
+
+    
+        <div class="buttons">
+            <input type="submit" value="Complete Registration">
+            <input type="reset" value="Clear Form">
+        </div>
+
+    </form>
+
+    
+
+</body>
+</html>
